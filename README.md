@@ -6,9 +6,7 @@
 
 **Make the drops you care about stand out in Path of Exile 2, without editing a loot filter by hand.**
 
-<a href="https://github.com/Tanatloc/poe2-filter-manager/releases/latest/download/PoE2FilterManager.exe"><img src="docs/download.svg" width="340" alt="Download for Windows"></a>
-
-[Quick start](#quick-start) · [FAQ](#faq) · [Report a problem](https://github.com/Tanatloc/poe2-filter-manager/issues)
+[**Download for Windows**](https://github.com/Tanatloc/poe2-filter-manager/releases/latest) · [Quick start](#quick-start) · [FAQ](#faq) · [Report a problem](https://github.com/Tanatloc/poe2-filter-manager/issues)
 
 Free · public source code · no account · no ads
 
