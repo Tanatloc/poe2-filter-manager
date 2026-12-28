@@ -6,7 +6,9 @@
 
 **Make the drops you care about stand out in Path of Exile 2, without editing a loot filter by hand.**
 
-[**Download for Windows**](https://github.com/Tanatloc/poe2-filter-manager/releases/latest) · [Quick start](#quick-start) · [FAQ](#faq) · [Report a problem](https://github.com/Tanatloc/poe2-filter-manager/issues)
+<a href="https://github.com/Tanatloc/poe2-filter-manager/releases/latest/download/PoE2FilterManager.exe"><img src="docs/download.svg" width="340" alt="Download for Windows"></a>
+
+[Quick start](#quick-start) · [FAQ](#faq) · [Report a problem](https://github.com/Tanatloc/poe2-filter-manager/issues)
 
 Free · public source code · no account · no ads
 
@@ -38,14 +40,16 @@ You already use a loot filter such as NeverSink's, but you also want *your* base
 
 ## Quick start
 
-1. Download `PoE2FilterManager.exe` from the [latest release](https://github.com/Tanatloc/poe2-filter-manager/releases/latest) and start it. There is nothing to install.
+You do not need a GitHub account, Git or Python.
+
+1. [Download PoE2FilterManager.exe](https://github.com/Tanatloc/poe2-filter-manager/releases/latest/download/PoE2FilterManager.exe) and double-click it. That is the whole program, so put it wherever you like, for example on your desktop.
 2. The app looks for your Path of Exile 2 folder and asks which filter you want to edit. No filter yet? It can install NeverSink's for you.
 3. Follow the short tour, click **New**, choose a starting point and adjust it.
 4. Click **Save & apply**.
 5. In game, go to **Options → Game → Item Filter**, select your filter and click the reload button next to it. Do this again after every change.
 
 > [!NOTE]
-> Windows may show a blue "Windows protected your PC" screen, because the app is not signed with a paid certificate. Click **More info → Run anyway**. If you would rather not, you can check the SHA-256 on the release page or [run it from source](#run-from-source).
+> Windows may show a blue "Windows protected your PC" screen, because the app is not signed with a paid certificate. Click **More info → Run anyway**. If you would rather not, you can check the SHA-256 on the [release page](https://github.com/Tanatloc/poe2-filter-manager/releases/latest) or [run it from source](#run-from-source).
 
 **Requirements:** Windows 10 or 11, and the PC version of Path of Exile 2. The app uses Microsoft Edge WebView2, which is part of Windows 11 and most Windows 10 PCs. If it is missing, the app shows you where to get it.
 
@@ -80,15 +84,6 @@ See the [official list](https://www.pathofexile.com/item-filter/about) for what 
 
 ## FAQ
 
-**I saved, but nothing changed in game.**
-Click the reload button next to the filter in *Options → Game → Item Filter*, and check that the selected filter is the one you are editing. If the game went back to another filter, select yours again and close the game normally once, so it can remember your choice. The app can only show the filter the game last saved, not a choice you made just now.
-
-**Can I edit a filter that I follow on the Path of Exile website?**
-No, the game manages those itself. Download the filter as a file, for example from [FilterBlade](https://www.filterblade.xyz/?game=Poe2), and put it in your Path of Exile 2 folder. It then shows up in the app.
-
-**Is this allowed by the game?**
-The app only writes loot filter files, a feature the game officially supports. It does not read game memory, automate anything or touch the game itself.
-
 **How do I add my own sound?**
 Open *Customize → Sound → Add your own*. The sound is copied to your Path of Exile 2 folder, where the game looks for it.
 
@@ -106,6 +101,8 @@ Delete the exe and the folder `%APPDATA%\PoE2FilterManager`.
 No accounts, no tracking, no analytics. The app only goes online to download public data: NeverSink's filter and version numbers from GitHub, and item data and icons from [RePoE](https://github.com/repoe-fork/repoe). Your rules never leave your PC.
 
 ## Run from source
+
+Only for developers. Everyone else can simply use the exe above.
 
 Needs Python 3.10 or newer on Windows.
 
