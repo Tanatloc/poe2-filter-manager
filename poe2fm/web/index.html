@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PoE2 Filter Manager</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="grain"></div>
+
+<!-- ============ TOP BAR ============ -->
+<header class="topbar">
+  <div class="brand">
+    <svg class="emblem" viewBox="0 0 40 40" aria-hidden="true">
+      <defs>
+        <linearGradient id="eg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f3dea6"/><stop offset=".55" stop-color="#c49a55"/><stop offset="1" stop-color="#6e4f22"/>
+        </linearGradient>
+      </defs>
+      <path d="M20 2 L38 20 L20 38 L2 20 Z" fill="none" stroke="url(#eg)" stroke-width="1.6"/>
+      <path d="M20 8 L32 20 L20 32 L8 20 Z" fill="url(#eg)" opacity=".16"/>
+      <path d="M20 11 L29 20 L20 29 L11 20 Z" fill="none" stroke="url(#eg)" stroke-width="1"/>
+      <path d="M20 15.5 L24.5 20 L20 24.5 L15.5 20 Z" fill="url(#eg)"/>
+    </svg>
+    <div class="brand-text">
+      <div class="brand-kicker">Path of Exile 2</div>
+      <div class="brand-title">Filter Manager</div>
+    </div>
+  </div>
+  <div class="top-status">
+    <div class="pill" id="pill-version"><span class="dot"></span><span class="pill-label">NeverSink</span><b id="ver">—</b></div>
+    <div class="pill" id="pill-active"><span class="dot"></span><span class="pill-label">Last used in game</span><b id="active">—</b></div>
+    <div class="pill update" id="pill-app" hidden><span class="dot"></span><span class="pill-label">New app version</span><b id="app-new"></b></div>
+  </div>
+  <div class="top-actions">
+    <button class="btn ghost" id="btn-update"><svg viewBox="0 0 20 20"><path d="M16 10a6 6 0 1 1-1.8-4.3M16 3.5V7h-3.5"/></svg><span>Update NeverSink</span></button>
+    <button class="btn ghost" id="btn-backups"><svg viewBox="0 0 20 20"><path d="M4 6h12M5 6l1 10h8l1-10M8 6V4h4v2"/></svg><span>Backups</span></button>
+    <button class="btn ghost icon-only" id="btn-log" title="Activity"><svg viewBox="0 0 20 20"><path d="M4 5h12M4 10h12M4 15h8"/></svg><i class="badge" id="log-badge"></i></button>
+    <button class="btn ghost icon-only" id="btn-setup" title="Setup"><svg viewBox="0 0 20 20"><path d="M4 6h7M15 6h1M4 14h1M9 14h7"/><circle cx="13" cy="6" r="2"/><circle cx="7" cy="14" r="2"/></svg></button>
+    <button class="btn ghost icon-only" id="btn-help" title="Tutorial"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M8 8a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6 1.1M10 13.6v.01"/></svg></button>
+  </div>
+</header>
+
+<!-- ============ LAYOUT ============ -->
+<div class="layout">
+  <aside class="sidebar">
+    <div class="fsel" id="fsel">
+      <div class="fsel-head"><div class="eyebrow">Loot filter</div>
+        <button class="btn ghost sm" id="btn-folder" title="Open the folder with your loot filters"><svg viewBox="0 0 20 20"><path d="M3 6.5V15a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1H9.5L8 5H4a1 1 0 0 0-1 1.5z"/></svg>Open folder</button></div>
+      <button class="fsel-btn" id="fsel-btn" title="Choose which loot filter you edit">
+        <span class="fsel-txt"><b id="fsel-name">—</b><small id="fsel-sub"></small></span>
+        <svg viewBox="0 0 20 20"><path d="M5 8l5 5 5-5"/></svg>
+      </button>
+      <div class="fsel-menu" id="fsel-menu"></div>
+    </div>
+    <div class="side-head" id="side-head">
+      <div><div class="eyebrow">Your rules</div><div class="side-sub" id="rule-count"></div></div>
+      <button class="btn gold sm" id="btn-new"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg>New</button>
+    </div>
+    <div class="rule-list" id="rule-list"></div>
+    <div class="side-foot"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 9v5M10 6.5v.01"/></svg>
+      If an item matches several rules, the top one wins.</div>
+  </aside>
+
+  <main class="editor" id="editor">
+    <div class="editor-empty">
+      <svg class="emblem" viewBox="0 0 40 40" aria-hidden="true">
+      <defs>
+        <linearGradient id="eg2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f3dea6"/><stop offset=".55" stop-color="#c49a55"/><stop offset="1" stop-color="#6e4f22"/>
+        </linearGradient>
+      </defs>
+      <path d="M20 2 L38 20 L20 38 L2 20 Z" fill="none" stroke="url(#eg2)" stroke-width="1.6"/>
+      <path d="M20 8 L32 20 L20 32 L8 20 Z" fill="url(#eg2)" opacity=".16"/>
+      <path d="M20 11 L29 20 L20 29 L11 20 Z" fill="none" stroke="url(#eg2)" stroke-width="1"/>
+      <path d="M20 15.5 L24.5 20 L20 24.5 L15.5 20 Z" fill="url(#eg2)"/>
+    </svg>
+      <h2>No rules yet</h2>
+      <p>A rule picks out the items you care about and gives them their own colours, light beam, map icon and sound.</p>
+      <button class="btn primary" id="btn-first"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg>Create your first rule</button>
+    </div>
+    <div class="rule-head">
+      <div class="rule-title-wrap"><div class="eyebrow">Rule</div><input class="rule-title" id="f-name" spellcheck="false" maxlength="60"></div>
+      <div class="rule-head-actions">
+        <label class="switch big" title="Turn this rule on or off"><input type="checkbox" id="f-enabled"><span class="track"><span class="thumb"></span></span><span class="switch-label" id="f-enabled-label">On</span></label>
+        <div class="divider-v"></div>
+        <button class="btn ghost icon-only" id="btn-up" title="Move up (higher priority)"><svg viewBox="0 0 20 20"><path d="M5 12l5-5 5 5"/></svg></button>
+        <button class="btn ghost icon-only" id="btn-down" title="Move down"><svg viewBox="0 0 20 20"><path d="M5 8l5 5 5-5"/></svg></button>
+        <button class="btn ghost icon-only" id="btn-copy" title="Duplicate this rule"><svg viewBox="0 0 20 20"><rect x="7" y="7" width="9" height="9" rx="1.5"/><path d="M13 7V5.5A1.5 1.5 0 0 0 11.500 4h-6A1.5 1.5 0 0 0 4 5.500v6A1.5 1.5 0 0 0 5.500 13H7"/></svg></button>
+        <button class="btn ghost icon-only danger" id="btn-delete" title="Delete this rule"><svg viewBox="0 0 20 20"><path d="M5 6h10M8 6V4.5h4V6M6.5 6l.7 9.5h5.6l.7-9.5"/></svg></button>
+      </div>
+    </div>
+
+    <div class="grid-top">
+      <section class="card" id="card-when">
+        <div class="card-head"><span class="card-title">Conditions</span><span class="card-hint">Which items does this rule match?</span></div>
+        <div class="field-row">
+          <div class="field"><label class="field-label">Action</label>
+            <div class="segmented" id="action"><button data-act="Show" class="a-show">Show</button><button data-act="Hide" class="a-hide">Hide</button></div></div>
+          <div class="field"><label class="field-label">Rarity</label>
+            <div class="segmented" id="rarity"><button data-r="Normal" class="r-normal">Normal</button><button data-r="Magic" class="r-magic">Magic</button><button data-r="Rare" class="r-rare">Rare</button><button data-r="Unique" class="r-unique">Unique</button></div></div>
+        </div>
+        <div class="field"><label class="field-label">Item classes</label>
+          <div class="chip-input" id="classes-input"><div class="chips" id="classes-chips"></div>
+            <input id="classes-text" autocomplete="off" spellcheck="false"><div class="ac" id="classes-ac"></div></div></div>
+        <div class="field"><label class="field-label">Extra conditions <span class="muted">— optional, separate with ;</span></label>
+          <input class="text" id="f-extra" placeholder="e.g. ItemLevel >= 82; Corrupted False" spellcheck="false"></div>
+        <label class="switch"><input type="checkbox" id="f-quality"><span class="track"><span class="thumb"></span></span><span class="switch-label">Only items with quality</span></label>
+      </section>
+
+      <section class="card" id="card-look">
+        <div class="card-head"><span class="card-title">Appearance</span><span class="card-hint" id="style-name"></span>
+          <button class="btn gold sm push" id="btn-look"><svg viewBox="0 0 20 20"><path d="M4 6h7M15 6h1M4 14h1M9 14h7"/><circle cx="13" cy="6" r="2"/><circle cx="7" cy="14" r="2"/></svg>Customize</button></div>
+        <div class="scene" id="scene"></div>
+        <div class="swatches" id="swatches"></div>
+      </section>
+    </div>
+
+    <div class="grid-bottom">
+      <section class="card list-card" id="card-bases">
+        <div class="card-head"><span class="card-title">Bases</span><span class="count" id="bases-count"></span>
+          <span class="card-hint">Also matches variants of the name</span>
+          <button class="btn gold sm push" id="btn-base-db" title="All bases with stats and requirements"><svg viewBox="0 0 20 20"><path d="M3.5 5h13M3.5 10h13M3.5 15h13M8 5v10"/></svg>Database</button>
+          <button class="btn ghost sm" id="btn-add-base"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg>Add</button></div>
+        <div class="chip-wall" id="bases"></div>
+      </section>
+      <section class="card list-card" id="card-mods">
+        <div class="card-head"><span class="card-title">Mods</span><span class="count" id="mods-count"></span>
+          <span class="card-hint">Identified items only, one match is enough</span>
+          <button class="btn ghost sm push" id="btn-add-mod"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg>Add</button></div>
+        <div class="chip-wall" id="mods"></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- ============ ACTION BAR ============ -->
+<footer class="actionbar">
+  <div class="state" id="state"><span class="state-dot"></span><span id="state-text"></span></div>
+  <div class="actions">
+    <button class="btn ghost" id="btn-revert" disabled>Undo changes</button>
+    <button class="btn primary" id="btn-apply" disabled><svg viewBox="0 0 20 20"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>Save &amp; apply</button>
+  </div>
+</footer>
+
+<!-- ============ MODALS ============ -->
+<div class="overlay" id="overlay"></div>
+
+<div class="modal palette" id="m-palette">
+  <div class="pal-search"><svg viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="M13 13l4 4"/></svg><input id="pal-q" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div>
+  <div class="pal-meta" id="pal-meta"></div>
+  <div class="pal-list" id="pal-list"></div>
+  <div class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> or click to add / remove</span>
+    <button class="btn gold sm push" data-close>Done</button></div>
+</div>
+
+<div class="modal basedb" id="m-basedb">
+  <div class="pal-search"><svg viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="M13 13l4 4"/></svg><input id="db-q" autocomplete="off" spellcheck="false" placeholder="Search by name or implicit… e.g. vaal, rarity, grenade"><kbd>Esc</kbd></div>
+  <div class="db-body">
+    <nav class="db-cats" id="db-cats"></nav>
+    <div class="db-main">
+      <div class="db-tools">
+        <div class="segmented" id="db-attr"><button data-a="str" class="a-str">Str</button><button data-a="dex" class="a-dex">Dex</button><button data-a="int" class="a-int">Int</button></div>
+        <label class="db-lvl">Level <input class="text" id="db-min" inputmode="numeric" placeholder="min"> – <input class="text" id="db-max" inputmode="numeric" placeholder="max"></label>
+        <label class="switch"><input type="checkbox" id="db-rune"><span class="track"><span class="thumb"></span></span><span class="switch-label">Runeforged variants</span></label>
+        <span class="db-count push" id="db-count"></span>
+      </div>
+      <div class="db-table" id="db-table"></div>
+    </div>
+  </div>
+  <div class="pal-foot"><span>Click a column to sort</span><span id="db-target"></span><button class="btn gold sm push" data-close>Done</button></div>
+</div>
+
+<div class="modal look" id="m-look">
+  <div class="modal-head">
+    <div><div class="eyebrow">Appearance</div><h2>Customize the drop</h2></div>
+    <button class="btn ghost icon-only" data-close title="Close"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+  </div>
+  <div class="lk-body">
+    <div class="lk-left">
+      <div class="scene big" id="lk-scene"></div>
+      <div class="field-label">Start from a style</div>
+      <div class="swatches" id="lk-swatches"></div>
+      <div class="field-label">Save as your own style</div>
+      <div class="lk-save"><input class="text" id="lk-name" maxlength="30" placeholder="Name, e.g. Chase items" spellcheck="false"><button class="btn gold" id="lk-save">Save style</button></div>
+    </div>
+    <div class="lk-right">
+      <section><h3>Label</h3>
+        <div class="lk-color"><span>Text</span><input type="color" data-color="text"><input type="range" min="0" max="255" data-alpha="text" title="Opacity"><output data-alpha-out="text"></output></div><div class="lk-color"><span>Border</span><input type="color" data-color="border"><input type="range" min="0" max="255" data-alpha="border" title="Opacity"><output data-alpha-out="border"></output></div><div class="lk-color"><span>Background</span><input type="color" data-color="bg"><input type="range" min="0" max="255" data-alpha="bg" title="Opacity"><output data-alpha-out="bg"></output></div>
+        <div class="lk-row"><span>Font size</span><input type="range" min="18" max="45" id="lk-size"><output id="lk-size-out"></output></div>
+      </section>
+      <section><h3>Light beam</h3>
+        <div class="dots" id="lk-beam"></div>
+        <label class="switch"><input type="checkbox" id="lk-temp"><span class="track"><span class="thumb"></span></span><span class="switch-label">Only flash while the item drops</span></label>
+      </section>
+      <section><h3>Minimap icon</h3>
+        <div class="dots" id="lk-icolor"></div>
+        <div id="lk-iconopts"><div class="shapes" id="lk-shape"></div>
+        <div class="segmented" id="lk-isize"><button data-z="0">Large</button><button data-z="1">Medium</button><button data-z="2">Small</button></div></div>
+      </section>
+      <section><h3>Sound</h3>
+        <div class="lk-sound"><select class="text" id="lk-sound"></select>
+          <button class="btn ghost" id="lk-play">Play</button><button class="btn ghost" id="lk-addsound">Add your own…</button></div>
+        <div class="lk-row"><span>Volume</span><input type="range" min="0" max="300" step="10" id="lk-volume"><output id="lk-volume-out"></output></div>
+        <p class="lk-note" id="lk-soundnote"></p>
+      </section>
+    </div>
+  </div>
+  <div class="pal-foot"><span>Colours in game can differ slightly from this preview.</span>
+    <button class="btn ghost sm push" id="lk-undo">Undo changes</button><button class="btn gold sm" data-close>Done</button></div>
+</div>
+
+<div class="modal presets" id="m-presets">
+  <div class="modal-head">
+    <div><div class="eyebrow">New rule</div><h2>Choose a starting point</h2></div>
+    <button class="btn ghost icon-only" data-close title="Close"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+  </div>
+  <div class="preset-grid" id="preset-grid"></div>
+</div>
+
+<div class="modal backups" id="m-backups">
+  <div class="modal-head">
+    <div><div class="eyebrow">Safety</div><h2>Backups</h2><p class="sub">Your filters are backed up before every change. The last 15 backups are kept.</p></div>
+    <button class="btn ghost icon-only" data-close title="Close"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+  </div>
+  <div class="backup-list" id="backup-list"></div>
+</div>
+
+<div class="modal log" id="m-log">
+  <div class="modal-head">
+    <div><div class="eyebrow">This session</div><h2>Activity</h2></div>
+    <button class="btn ghost icon-only" data-close title="Close"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+  </div>
+  <div class="log-list" id="log-list"></div>
+  <div class="pal-foot"><span id="about"></span><button class="btn ghost sm push" id="btn-github">GitHub page</button></div>
+</div>
+
+<div class="modal setup" id="m-setup">
+  <div class="steps" id="su-steps"><i></i><i></i><i></i></div>
+  <div class="su-body" id="su-body"></div>
+  <div class="su-foot"><button class="btn ghost" id="su-back">Back</button><button class="btn primary push" id="su-next">Next</button></div>
+</div>
+
+<div class="modal confirm" id="m-confirm">
+  <h2 id="c-title"></h2><p id="c-text"></p>
+  <div class="confirm-actions"><button class="btn ghost" id="c-no">Cancel</button><button class="btn primary" id="c-yes">Continue</button></div>
+</div>
+
+<div class="tour" id="tour"><div class="tour-hole" id="tour-hole"></div>
+  <div class="tour-tip" id="tour-tip"><div class="eyebrow" id="tour-n"></div><h3 id="tour-title"></h3><p id="tour-text"></p>
+    <div class="tour-actions"><button class="btn ghost sm" id="tour-skip">Skip</button><button class="btn ghost sm push" id="tour-back">Back</button><button class="btn gold sm" id="tour-next">Next</button></div></div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+<div class="boot" id="boot"><div class="boot-mark"></div><span>Loading…</span></div>
+
+<script>window.__errs=[];window.addEventListener("error",e=>window.__errs.push(e.message+" @"+e.filename+":"+e.lineno));window.addEventListener("unhandledrejection",e=>window.__errs.push("promise: "+(e.reason&&e.reason.stack||e.reason)));</script>
+<script src="app.js"></script>
+<script src="look.js"></script>
+<script src="basedb.js"></script>
+<script src="setup.js"></script>
+</body>
+</html>

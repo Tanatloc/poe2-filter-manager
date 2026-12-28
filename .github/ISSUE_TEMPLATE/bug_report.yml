@@ -1,0 +1,31 @@
+name: Something does not work
+description: Report a problem with the app
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we make it happen again?
+  - type: textarea
+    id: log
+    attributes:
+      label: Error message
+      description: Open Activity (the list icon at the top right). If the game rejects your filter, copy the message from the game.
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: Shown at the bottom of Activity
+    validations:
+      required: true
+  - type: input
+    id: filter
+    attributes:
+      label: Which filter do you use?
+      placeholder: NeverSink 1-REGULAR
